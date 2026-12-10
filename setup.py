@@ -2,7 +2,7 @@ from glob import glob
 
 from setuptools import find_packages, setup
 
-package_name = 'trc_mcu_bridge'
+package_name = 'trc_wheel'
 
 setup(
     name=package_name,
@@ -23,7 +23,7 @@ setup(
     extras_require={'test': ['pytest']},
     entry_points={
         'console_scripts': [
-            'base_driver_node = trc_mcu_bridge.base_driver_node:main',
+            'base_driver_node = trc_wheel.base_driver_node:main',
         ],
     },
 )

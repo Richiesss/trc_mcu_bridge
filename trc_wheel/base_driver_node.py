@@ -1,7 +1,7 @@
 """MCU ブリッジの Jetson 側の駆動ノード：速度指令 → 左右の車輪の目標速度、車輪のエンコーダ → 車輪オドメトリ。
 
 ハード担当の設計資料（TRC2027_Doc の ros2-topics.md）の「MCU ブリッジ」：/cmd_vel を受け取り、/wheel/odometry を出す。
-同じ trc_mcu_bridge に入れるマイコンとの通信ノード（未作成）とは /wheel/command・/wheel/state でつなぐ（この機能の中だけのトピック）。
+同じ trc_wheel に入れるマイコンとの通信ノード（未作成）とは /wheel/command・/wheel/state でつなぐ（この機能の中だけのトピック）。
 
 構成（ハード担当と決めた分担）:
   Jetson（このノード）: /cmd_vel を左右の車輪の目標の回転の速さに直して、マイコン（または RoboClaw）へ送る。
@@ -27,7 +27,7 @@ from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
 from sensor_msgs.msg import JointState
 
-from trc_mcu_bridge import drive_math as dm
+from trc_wheel import drive_math as dm
 
 
 class BaseDriver(Node):

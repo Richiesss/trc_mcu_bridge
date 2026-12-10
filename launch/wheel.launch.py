@@ -1,9 +1,9 @@
 """Jetson 側の駆動（base_driver_node）を起動する。
 
-  ros2 launch trc_mcu_bridge mcu_bridge.launch.py
+  ros2 launch trc_wheel wheel.launch.py
 
 /cmd_vel → 左右の車輪の目標（/wheel/command）→ マイコン（実機：マイコンとの通信ノード、シミュレーター：fake_sensors_node）
-/wheel/state（各輪のエンコーダ）→ 車輪オドメトリ（/wheel/odometry）。寸法は trc_mcu_bridge/config/drive.yaml。
+/wheel/state（各輪のエンコーダ）→ 車輪オドメトリ（/wheel/odometry）。寸法は trc_wheel/config/drive.yaml。
 ハード担当の設計資料の「MCU ブリッジ」の Jetson 側。/cmd_vel を出す駆動指令の選択は command.launch.py。
 """
 
@@ -20,8 +20,8 @@ def generate_launch_description():
         DeclareLaunchArgument('freeze_at', default_value='-1.0',
                               description='試験用：この秒数のあと車輪の指令を送らなくなる（Jetson が固まったつもり）'),
         Node(
-            package='trc_mcu_bridge', executable='base_driver_node', name='base_driver',
-            parameters=[PathJoinSubstitution([FindPackageShare('trc_mcu_bridge'), 'config', 'drive.yaml']),
+            package='trc_wheel', executable='base_driver_node', name='base_driver',
+            parameters=[PathJoinSubstitution([FindPackageShare('trc_wheel'), 'config', 'drive.yaml']),
                         {'freeze_at': ParameterValue(LaunchConfiguration('freeze_at'), value_type=float)}],
         ),
     ])
