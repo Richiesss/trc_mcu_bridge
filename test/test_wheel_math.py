@@ -1,6 +1,6 @@
 import math
 
-from trc_mcu_bridge import drive_math as dm
+from trc_wheel import drive_math as dm
 
 
 def test_round_trip_and_turn_ratio():

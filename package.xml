@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
 <package format="3">
-  <name>trc_mcu_bridge</name>
+  <name>trc_wheel</name>
   <version>0.1.0</version>
   <description>MCU ブリッジ（Jetson 側）：/cmd_vel を左右の車輪の目標速度に直してマイコンへ、車輪のエンコーダから車輪オドメトリ（/wheel/odometry）</description>
   <maintainer email="richiesss@users.noreply.github.com">Ryo Shimano</maintainer>
